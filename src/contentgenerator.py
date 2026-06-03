@@ -36,6 +36,8 @@ def generate_page(from_path, template_path, dest_path, basepath):
 # Replaces the placeholder in the template with the above created title and html variables
     template = template.replace("{{ Title }}", title)
     template = template.replace("{{ Content }}", html)
+
+#replaces all instances of href="/ and src="/ with href="{basepath} or src="{basepath}
     template = template.replace('href="/', 'href="' + basepath)
     template = template.replace('src="/', 'src="' + basepath)
 
